@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import NoteCard from './NoteCard.jsx'
 
 const startingNotes = [
@@ -35,8 +35,12 @@ function Notes() {
     return () => clearTimeout(id)
   }, [form])
 
-  const visibleNotes = notes.filter((note) =>
-    note.title.toLowerCase().includes(search.toLowerCase())
+  const visibleNotes = useMemo(
+    () =>
+      notes.filter((note) =>
+        note.title.toLowerCase().includes(search.toLowerCase())
+      ),
+    [notes, search]
   )
 
   function handleChange(e) {
